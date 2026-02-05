@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños Mamá</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 10px; }
+    p { font-size: 18px; }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .decor {
+      font-size: 26px;
+      margin-top: 10px;
+      animation: float 2s infinite ease-in-out alternate;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff6fa5;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .fall {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: drop linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes drop {
+      to {
+        transform: translateY(110vh);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio controlado por botón (solución universal para navegadores) -->
+  <audio id="musica" loop>
+    <source src="jazz.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>🎉 Feliz Cumpleaños Mamá 🎂</h1>
+    <p>Te quiero mucho ❤️<br>Gracias por todo lo que haces por mí.</p>
+
+    <img src="foto.jpg" alt="Foto con mamá" />
+
+    <button onclick="playMusic()">▶️ Reproducir música</button>
+
+    <div class="decor">🎈🎁🌸✨💖✨🌸🎁🎈</div>
+  </div>
+
+  <script>
+    const symbols = ["❤️","🌹","💖","🌸"];
+
+    function createFalling() {
+      const el = document.createElement("div");
+      el.className = "fall";
+      el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+      el.style.left = Math.random()*100 + "vw";
+      el.style.animationDuration = (4 + Math.random()*6) + "s";
+
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(),9000);
+    }
+
+    setInterval(createFalling, 350);
+
+    function playMusic(){
+      document.getElementById("musica").play();
+    }
+  </script>
+
+</body>
+</html>
